@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>West Philippine Sea | Maritime Portfolio</title>
+  <!-- External CSS File -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">WPS <span>// PH</span></a>
+
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation">
+        &#9776;
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About WPS</a>
+        <a href="#features">Key Features</a>
+        <a href="#pillars">Core Pillars</a>
+        <a href="#references">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">MARITIME ARCHIVE // REPUBLIC OF THE PHILIPPINES</span>
+        <h1>West Philippine Sea</h1>
+        <p class="hero-subtitle">
+          A dedicated portfolio exploring the maritime territory, ecological wealth,
+          and sovereign rights of the Philippines along its western waters.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#about" class="btn btn-primary">Explore About WPS</a>
+          <a href="#features" class="btn btn-outline">View Key Features</a>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>200 NM</h3>
+            <p>Exclusive Economic Zone (EEZ)</p>
+          </div>
+          <div class="stat-card">
+            <h3>AO No. 29</h3>
+            <p>Official Naming Mandate (2012)</p>
+          </div>
+          <div class="stat-card">
+            <h3>1982 UNCLOS</h3>
+            <p>International Maritime Law</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About West Philippine Sea Section (Replaces "About Me") -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <!-- Left Column: Visual Coordinate & Radar Card -->
+        <div class="about-card">
+          <div class="radar-box">
+            <svg viewBox="0 0 200 200" class="radar-svg" aria-hidden="true">
+              <circle cx="100" cy="100" r="85" class="radar-ring" />
+              <circle cx="100" cy="100" r="55" class="radar-ring" />
+              <circle cx="100" cy="100" r="25" class="radar-ring" />
+              <line x1="100" y1="10" x2="100" y2="190" class="radar-axis" />
+              <line x1="10" y1="100" x2="190" y2="100" class="radar-axis" />
+              <circle cx="128" cy="72" r="5" class="radar-pin" />
+            </svg>
+            <span class="coord-badge">13&deg;N 118&deg;E</span>
+          </div>
+
+          <div class="meta-list">
+            <div class="meta-item">
+              <span class="meta-label">Official Designation</span>
+              <span class="meta-value">West Philippine Sea</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Mapping Authority</span>
+              <span class="meta-value">NAMRIA</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Legal Baseline</span>
+              <span class="meta-value">Republic Act No. 9522</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Detailed Overview -->
+        <div class="about-text">
+          <span class="section-tag">01 // OVERVIEW</span>
+          <h2>About the West Philippine Sea</h2>
+          <p>
+            The <strong>West Philippine Sea</strong> is the official designation by the
+            Philippine government for the eastern parts of the South China Sea included
+            in the country's Exclusive Economic Zone (EEZ). It encompasses the Luzon Sea
+            as well as the waters around, within, and adjacent to the Kalayaan Island
+            Group and Bajo de Masinloc.
+          </p>
+          <p>
+            On <strong>September 5, 2012</strong>, Administrative Order No. 29 was signed
+            to formalize this name across all government agencies, national maps, and
+            official communications, reinforcing the baselines defined under
+            <strong>Republic Act No. 9522</strong> (Philippine Archipelagic Baselines Law).
+          </p>
+
+          <ul class="highlight-list">
+            <li>Covers maritime zones within 200 nautical miles from Philippine baselines.</li>
+            <li>Rich in coral reef ecosystems, pelagic fisheries, and seabed resources.</li>
+            <li>Protected under the 1982 United Nations Convention on the Law of the Sea.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Geographic Features Section (Replaces "Projects") -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 // MARITIME ZONES</span>
+          <h2>Key Geographic Features</h2>
+          <p>Notable islands, shoals, and submerged banks within Philippine maritime jurisdiction.</p>
+
+          <!-- Filter Buttons Controlled by script.js -->
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Features</button>
+            <button class="filter-btn" data-filter="kalayaan">Kalayaan Group</button>
+            <button class="filter-btn" data-filter="luzon">Luzon &amp; Reed Bank</button>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="feature-card" data-category="kalayaan">
+            <span class="card-badge">Kalayaan Island Group</span>
+            <h3>Pag-asa Island</h3>
+            <p>
+              The largest Philippine-administered island in the Spratly archipelago and
+              the seat of the Municipality of Kalayaan, Palawan, supporting a civilian
+              community, airstrip, and marine research station.
+            </p>
+          </article>
+
+          <article class="feature-card" data-category="luzon">
+            <span class="card-badge">Zambales Waters</span>
+            <h3>Bajo de Masinloc</h3>
+            <p>
+              Also known as Scarborough Shoal, this triangular ring of reefs and rocks lies
+              124 nautical miles west of Zambales and serves as a traditional fishing
+              ground and sheltered lagoon for Filipino fisherfolk.
+            </p>
+          </article>
+
+          <article class="feature-card" data-category="kalayaan">
+            <span class="card-badge">Palawan Shelf</span>
+            <h3>Ayungin Shoal &amp; Recto Bank</h3>
+            <p>
+              Low-tide elevations and submerged banks located well within the 200-nautical-mile
+              EEZ of Palawan, recognized as vital marine habitats and energy-bearing
+              continental shelf formations.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars Section (Replaces "Skills / Services") -->
+    <section id="pillars" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 // SIGNIFICANCE</span>
+          <h2>Core Pillars of the Region</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3>2016 Arbitral Ruling</h3>
+            <p>
+              Affirmed by the Permanent Court of Arbitration in The Hague, clarifying
+              Philippine sovereign rights and maritime entitlements under UNCLOS.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <h3>Marine Biodiversity</h3>
+            <p>
+              Part of the Coral Triangle's broader ecological network, supplying fish
+              larvae that replenish coastal reefs across the Philippine archipelago.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <h3>Fisherfolk Livelihood</h3>
+            <p>
+              Sustains hundreds of thousands of coastal families in Zambales, Pangasinan,
+              Bataan, and Palawan who rely on sustainable small-scale fishing.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <h3>National Sovereignty</h3>
+            <p>
+              Represents the Philippine commitment to peaceful, rules-based maritime
+              governance and environmental stewardship for future generations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & References -->
+  <footer id="references" class="footer">
+    <div class="container footer-content">
+      <div>
+        <h4>Official Reference Bodies</h4>
+        <p>
+          National Mapping and Resource Information Authority (NAMRIA) &bull;
+          Department of Foreign Affairs (DFA) &bull; 1982 UNCLOS &amp; PCA Award (2016)
+        </p>
+      </div>
+      <p class="copyright">West Philippine Sea Informational Portfolio &copy; 2026</p>
+    </div>
+  </footer>
+
+  <!-- External JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
