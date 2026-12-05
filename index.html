@@ -4,15 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>West Philippine Sea | Maritime Portfolio</title>
-  <!-- External CSS File -->
-  <link rel="stylesheet" href="style.css" />
+
+  <!-- Link Preview (Open Graph & Twitter Card) Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="West Philippine Sea | Maritime Portfolio" />
+  <meta
+    property="og:description"
+    content="An informational archive exploring the maritime territory, ecological wealth, sovereign rights, and protection of the West Philippine Sea."
+  />
+  <meta property="og:image" content="wps-bg.jpg" />
+  <meta property="og:image:alt" content="Aerial view of a coral island and turquoise reef lagoon in the West Philippine Sea" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="West Philippine Sea | Maritime Portfolio" />
+  <meta
+    name="twitter:description"
+    content="An informational archive exploring the maritime territory, ecological wealth, sovereign rights, and protection of the West Philippine Sea."
+  />
+  <meta name="twitter:image" content="wps-bg.jpg" />
+
+  <!-- Cache-busted External CSS File -->
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
   <!-- Navigation Bar with Hamburger Menu -->
   <header class="navbar">
     <div class="container nav-container">
-      <a href="#home" class="brand">WPS <span>// PH</span></a>
+      <a href="#home" class="brand">West Philippine Sea <span>/ Group 2</span></a>
 
       <button
         class="menu-btn"
@@ -41,10 +60,10 @@
     <!-- Hero Section with West Philippine Sea Background -->
     <section id="home" class="hero">
       <div class="container hero-content">
-        <span class="eyebrow">MARITIME ARCHIVE // REPUBLIC OF THE PHILIPPINES</span>
+        <span class="eyebrow">MARITIME ARCHIVE - REPUBLIC OF THE PHILIPPINES</span>
         <h1>West Philippine Sea</h1>
         <p class="hero-subtitle">
-          A dedicated portfolio exploring the maritime territory, ecological wealth,
+          Exploring the maritime territory, ecological wealth,
           and sovereign rights of the Philippines along its western waters.
         </p>
 
@@ -69,7 +88,7 @@
           </div>
         </div>
 
-        <span class="hero-photo-caption">11&deg;03'N 114&deg;17'E // WEST PHILIPPINE SEA WATERS</span>
+        <span class="hero-photo-caption">11&deg;03'N 114&deg;17'E / WEST PHILIPPINE SEA WATERS</span>
       </div>
     </section>
 
@@ -126,7 +145,7 @@
               id="wps-map"
               class="google-map-frame"
               title="Google Map of the West Philippine Sea"
-              src="https://maps.google.com/maps?q=13.0000,118.0000&t=h&z=5&output=embed"
+              src="https://www.google.com/maps?q=13.0000,118.0000&t=h&z=5&output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
@@ -164,7 +183,7 @@
 
         <!-- Right Column: Detailed Overview -->
         <div class="about-text">
-          <span class="section-tag">01 // OVERVIEW</span>
+          <span class="section-tag">01 / OVERVIEW</span>
           <h2>About the West Philippine Sea</h2>
           <p>
             The <strong>West Philippine Sea</strong> is the official designation by the
@@ -193,7 +212,7 @@
     <section id="features" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">02 // MARITIME ZONES</span>
+          <span class="section-tag">02 / MARITIME ZONES</span>
           <h2>Key Geographic Features</h2>
           <p>Notable islands, shoals, and submerged banks within Philippine maritime jurisdiction.</p>
 
@@ -273,7 +292,7 @@
     <section id="pillars" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">03 // SIGNIFICANCE</span>
+          <span class="section-tag">03 / SIGNIFICANCE</span>
           <h2>Core Pillars of the Region</h2>
         </div>
 
@@ -317,7 +336,7 @@
     <section id="protect" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">04 // STEWARDSHIP &amp; ACTION</span>
+          <span class="section-tag">04 / STEWARDSHIP &amp; ACTION</span>
           <h2>How to Protect Our West Philippine Sea</h2>
           <p>
             Safeguarding our western waters requires combining marine conservation,
@@ -421,7 +440,7 @@
     <section id="about-us" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">05 // ABOUT US</span>
+          <span class="section-tag">05 / ABOUT US</span>
           <h2>Creators of This Website</h2>
           <p>
             Meet the team behind this informational archive dedicated to raising awareness
@@ -436,19 +455,23 @@
                 <img
                   src="Erold.jpeg"
                   alt="Erold Osias"
+                  width="64"
+                  height="64"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <span class="avatar-fallback">EO</span>
               </div>
               <div>
-                <h3>Erold Osias</h3>
+                <h3>Osias, Erold K.</h3>
                 <span class="creator-role">Web Developer &amp; UI Designer</span>
               </div>
             </div>
-            <p>
-              Built the responsive layout, interactive Google Maps coordinate switcher,
-              hamburger navigation menu, and regional feature filtering system.
-            </p>
+            <div class="creator-bio-box">
+              <p>
+                Built the responsive layout, interactive Google Maps coordinate switcher,
+                hamburger navigation menu, and regional feature filtering system.
+              </p>
+            </div>
             <div class="creator-tags">
               <span>HTML5</span>
               <span>CSS3</span>
@@ -462,19 +485,23 @@
                 <img
                   src="legi.jpg"
                   alt="Legion, Mark Vincent N."
+                  width="64"
+                  height="64"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <span class="avatar-fallback">ML</span>
               </div>
               <div>
                 <h3>Legion, Mark Vincent N.</h3>
-                <span class="creator-role">Web Developer &amp; UI Designer</span>
+                <span class="creator-role">UI Designer</span>
               </div>
             </div>
-            <p>
-              Built the responsive layout, interactive Google Maps coordinate switcher,
-              hamburger navigation menu, and regional feature filtering system.
-            </p>
+            <div class="creator-bio-box">
+              <p>
+                Built the responsive layout, and
+                hamburger navigation menu.
+              </p>
+            </div>
             <div class="creator-tags">
               <span>HTML5</span>
               <span>CSS3</span>
@@ -488,6 +515,8 @@
                 <img
                   src="mia.jpg"
                   alt="Abay, Mia Precious Angel C."
+                  width="64"
+                  height="64"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <span class="avatar-fallback">MA</span>
@@ -497,10 +526,12 @@
                 <span class="creator-role">Maritime Researcher &amp; Content Curator</span>
               </div>
             </div>
-            <p>
-              Compiled verified geographic coordinates, Philippine statutory references,
-              NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
-            </p>
+            <div class="creator-bio-box">
+              <p>
+                Compiled verified geographic coordinates, Philippine statutory references,
+                NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
+              </p>
+            </div>
             <div class="creator-tags">
               <span>WPS Research</span>
               <span>Legal Context</span>
@@ -514,6 +545,8 @@
                 <img
                   src="juls.jpg"
                   alt="Pelicano, Julianna Alesson B."
+                  width="64"
+                  height="64"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <span class="avatar-fallback">JP</span>
@@ -523,10 +556,12 @@
                 <span class="creator-role">Maritime Researcher &amp; Content Curator</span>
               </div>
             </div>
-            <p>
-              Compiled verified geographic coordinates, Philippine statutory references,
-              NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
-            </p>
+            <div class="creator-bio-box">
+              <p>
+                Compiled verified geographic coordinates, Philippine statutory references,
+                NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
+              </p>
+            </div>
             <div class="creator-tags">
               <span>WPS Research</span>
               <span>Legal Context</span>
@@ -540,25 +575,62 @@
                 <img
                   src="zuni.jpg"
                   alt="Zuni"
+                  width="64"
+                  height="64"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <span class="avatar-fallback">ZU</span>
               </div>
               <div>
-                <h3>Zuni</h3>
+                <h3>Zuniga, Nicole D.</h3>
                 <span class="creator-role">Maritime Researcher &amp; Content Curator</span>
               </div>
             </div>
-            <p>
-              Compiled verified geographic coordinates, Philippine statutory references,
-              NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
-            </p>
+            <div class="creator-bio-box">
+              <p>
+                Compiled verified geographic coordinates, Philippine statutory references,
+                NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
+              </p>
+            </div>
             <div class="creator-tags">
               <span>WPS Research</span>
               <span>Legal Context</span>
               <span>Documentation</span>
             </div>
           </article>
+        </div>
+
+        <!-- Interactive Feedback / Message Textbox -->
+        <div class="feedback-card">
+          <h3>Leave a Message for the Team</h3>
+          <p>Have a question, correction, or suggestion about our West Philippine Sea archive? Write to us below.</p>
+
+          <form id="feedback-form" class="feedback-form">
+            <div class="form-group">
+              <label for="sender-name">Your Name</label>
+              <input
+                type="text"
+                id="sender-name"
+                name="sender-name"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea
+                id="sender-message"
+                name="sender-message"
+                rows="3"
+                placeholder="Type your message or feedback here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+            <p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -578,7 +650,7 @@
     </div>
   </footer>
 
-  <!-- External JavaScript File -->
-  <script src="script.js"></script>
+  <!-- Cache-busted External JavaScript File -->
+  <script src="script.js?v=5"></script>
 </body>
 </html>
