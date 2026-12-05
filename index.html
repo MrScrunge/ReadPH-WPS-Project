@@ -9,26 +9,36 @@
 </head>
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- Navigation Bar with Hamburger Menu -->
   <header class="navbar">
     <div class="container nav-container">
       <a href="#home" class="brand">WPS <span>// PH</span></a>
 
-      <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation">
+      <button
+        class="menu-btn"
+        id="menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
         &#9776;
       </button>
 
-      <nav class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
         <a href="#about">About WPS</a>
         <a href="#features">Key Features</a>
         <a href="#pillars">Core Pillars</a>
+        <a href="#protect">Protect WPS</a>
+        <a href="#about-us">About Us</a>
         <a href="#references">References</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero Section with West Philippine Sea Background -->
     <section id="home" class="hero">
       <div class="container hero-content">
         <span class="eyebrow">MARITIME ARCHIVE // REPUBLIC OF THE PHILIPPINES</span>
@@ -39,8 +49,8 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#about" class="btn btn-primary">Explore About WPS</a>
-          <a href="#features" class="btn btn-outline">View Key Features</a>
+          <a href="#about" class="btn btn-primary">Explore Interactive Map</a>
+          <a href="#protect" class="btn btn-outline">How to Protect WPS</a>
         </div>
 
         <!-- Quick Stats Grid -->
@@ -58,24 +68,82 @@
             <p>International Maritime Law</p>
           </div>
         </div>
+
+        <span class="hero-photo-caption">11&deg;03'N 114&deg;17'E // WEST PHILIPPINE SEA WATERS</span>
       </div>
     </section>
 
-    <!-- About West Philippine Sea Section (Replaces "About Me") -->
+    <!-- About West Philippine Sea Section with Interactive Google Map -->
     <section id="about" class="section">
       <div class="container about-grid">
-        <!-- Left Column: Visual Coordinate & Radar Card -->
+        <!-- Left Column: Google Maps Embed & Metadata Card -->
         <div class="about-card">
-          <div class="radar-box">
-            <svg viewBox="0 0 200 200" class="radar-svg" aria-hidden="true">
-              <circle cx="100" cy="100" r="85" class="radar-ring" />
-              <circle cx="100" cy="100" r="55" class="radar-ring" />
-              <circle cx="100" cy="100" r="25" class="radar-ring" />
-              <line x1="100" y1="10" x2="100" y2="190" class="radar-axis" />
-              <line x1="10" y1="100" x2="190" y2="100" class="radar-axis" />
-              <circle cx="128" cy="72" r="5" class="radar-pin" />
-            </svg>
-            <span class="coord-badge">13&deg;N 118&deg;E</span>
+          <div class="map-controls" role="group" aria-label="Select maritime location">
+            <button
+              class="map-loc-btn active"
+              type="button"
+              data-lat="13.0000"
+              data-lng="118.0000"
+              data-zoom="5"
+              data-coords="13.00°N, 118.00°E"
+            >
+              Overview
+            </button>
+            <button
+              class="map-loc-btn"
+              type="button"
+              data-lat="11.0522"
+              data-lng="114.2844"
+              data-zoom="14"
+              data-coords="11.05°N, 114.28°E"
+            >
+              Pag-asa
+            </button>
+            <button
+              class="map-loc-btn"
+              type="button"
+              data-lat="15.1833"
+              data-lng="117.7667"
+              data-zoom="12"
+              data-coords="15.18°N, 117.77°E"
+            >
+              Bajo de Masinloc
+            </button>
+            <button
+              class="map-loc-btn"
+              type="button"
+              data-lat="9.7436"
+              data-lng="115.8689"
+              data-zoom="12"
+              data-coords="9.74°N, 115.87°E"
+            >
+              Ayungin Shoal
+            </button>
+          </div>
+
+          <div class="map-wrapper">
+            <iframe
+              id="wps-map"
+              class="google-map-frame"
+              title="Google Map of the West Philippine Sea"
+              src="https://maps.google.com/maps?q=13.0000,118.0000&t=h&z=5&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="map-footer-bar">
+            <span class="coord-badge" id="coord-badge">13.00°N, 118.00°E</span>
+            <a
+              id="external-map-link"
+              class="external-map-link"
+              href="https://www.google.com/maps/@13.0000,118.0000,5z"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Google Maps &#8599;
+            </a>
           </div>
 
           <div class="meta-list">
@@ -121,7 +189,7 @@
       </div>
     </section>
 
-    <!-- Key Geographic Features Section (Replaces "Projects") -->
+    <!-- Key Geographic Features Section -->
     <section id="features" class="section section-alt">
       <div class="container">
         <div class="section-header">
@@ -131,9 +199,9 @@
 
           <!-- Filter Buttons Controlled by script.js -->
           <div class="filter-bar">
-            <button class="filter-btn active" data-filter="all">All Features</button>
-            <button class="filter-btn" data-filter="kalayaan">Kalayaan Group</button>
-            <button class="filter-btn" data-filter="luzon">Luzon &amp; Reed Bank</button>
+            <button class="filter-btn active" type="button" data-filter="all">All Features</button>
+            <button class="filter-btn" type="button" data-filter="kalayaan">Kalayaan Group</button>
+            <button class="filter-btn" type="button" data-filter="luzon">Luzon &amp; Reed Bank</button>
           </div>
         </div>
 
@@ -146,6 +214,16 @@
               the seat of the Municipality of Kalayaan, Palawan, supporting a civilian
               community, airstrip, and marine research station.
             </p>
+            <button
+              class="view-map-btn"
+              type="button"
+              data-lat="11.0522"
+              data-lng="114.2844"
+              data-zoom="14"
+              data-coords="11.05°N, 114.28°E"
+            >
+              Locate on Map &#8594;
+            </button>
           </article>
 
           <article class="feature-card" data-category="luzon">
@@ -156,6 +234,16 @@
               124 nautical miles west of Zambales and serves as a traditional fishing
               ground and sheltered lagoon for Filipino fisherfolk.
             </p>
+            <button
+              class="view-map-btn"
+              type="button"
+              data-lat="15.1833"
+              data-lng="117.7667"
+              data-zoom="12"
+              data-coords="15.18°N, 117.77°E"
+            >
+              Locate on Map &#8594;
+            </button>
           </article>
 
           <article class="feature-card" data-category="kalayaan">
@@ -166,12 +254,22 @@
               EEZ of Palawan, recognized as vital marine habitats and energy-bearing
               continental shelf formations.
             </p>
+            <button
+              class="view-map-btn"
+              type="button"
+              data-lat="9.7436"
+              data-lng="115.8689"
+              data-zoom="12"
+              data-coords="9.74°N, 115.87°E"
+            >
+              Locate on Map &#8594;
+            </button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Core Pillars Section (Replaces "Skills / Services") -->
+    <!-- Core Pillars Section -->
     <section id="pillars" class="section">
       <div class="container">
         <div class="section-header">
@@ -211,6 +309,256 @@
               governance and environmental stewardship for future generations.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Protect Our West Philippine Sea Section -->
+    <section id="protect" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">04 // STEWARDSHIP &amp; ACTION</span>
+          <h2>How to Protect Our West Philippine Sea</h2>
+          <p>
+            Safeguarding our western waters requires combining marine conservation,
+            verified public awareness, and concrete support for frontline coastal communities.
+          </p>
+
+          <!-- Action Category Filter Controlled by script.js -->
+          <div class="filter-bar">
+            <button class="protect-filter-btn active" type="button" data-protect-filter="all">
+              All Actions
+            </button>
+            <button class="protect-filter-btn" type="button" data-protect-filter="civic">
+              Civic &amp; Awareness
+            </button>
+            <button class="protect-filter-btn" type="button" data-protect-filter="ecology">
+              Marine Conservation
+            </button>
+            <button class="protect-filter-btn" type="button" data-protect-filter="community">
+              Fisherfolk &amp; Policy
+            </button>
+          </div>
+        </div>
+
+        <div class="protect-grid">
+          <article class="protect-card" data-protect-category="civic">
+            <div class="protect-top">
+              <span class="protect-step">01</span>
+              <span class="card-badge">Information Integrity</span>
+            </div>
+            <h3>Counter Disinformation with Verified Facts</h3>
+            <p>
+              Share accurate NAMRIA maps, official updates from Philippine maritime agencies,
+              and factual context on UNCLOS and the 2016 Arbitral Ruling to combat false claims online.
+            </p>
+          </article>
+
+          <article class="protect-card" data-protect-category="community">
+            <div class="protect-top">
+              <span class="protect-step">02</span>
+              <span class="card-badge">Frontline Support</span>
+            </div>
+            <h3>Support Filipino Fisherfolk Communities</h3>
+            <p>
+              Patronize sustainably caught local seafood and back livelihood, fuel-subsidy,
+              and cold-storage initiatives aiding fishing families in Zambales, Pangasinan, Bataan, and Palawan.
+            </p>
+          </article>
+
+          <article class="protect-card" data-protect-category="ecology">
+            <div class="protect-top">
+              <span class="protect-step">03</span>
+              <span class="card-badge">Coastal Ecology</span>
+            </div>
+            <h3>Reduce Ocean Plastics &amp; Join Clean-Ups</h3>
+            <p>
+              Cut down on single-use plastics and participate in coastal and watershed clean-up
+              drives so marine debris does not drift into West Philippine Sea coral habitats.
+            </p>
+          </article>
+
+          <article class="protect-card" data-protect-category="ecology">
+            <div class="protect-top">
+              <span class="protect-step">04</span>
+              <span class="card-badge">Marine Science</span>
+            </div>
+            <h3>Back Coral Reef Research &amp; Citizen Science</h3>
+            <p>
+              Support Philippine marine science institutions, reef monitoring programs, and
+              Marine Protected Areas (MPAs) that track coral health and fish larvae connectivity.
+            </p>
+          </article>
+
+          <article class="protect-card" data-protect-category="community">
+            <div class="protect-top">
+              <span class="protect-step">05</span>
+              <span class="card-badge">Sustainable Harvest</span>
+            </div>
+            <h3>Oppose Illegal &amp; Destructive Fishing</h3>
+            <p>
+              Report Illegal, Unreported, and Unregulated (IUU) fishing, giant clam harvesting,
+              and destructive reef practices to Bantay Dagat wardens, BFAR, and local authorities.
+            </p>
+          </article>
+
+          <article class="protect-card" data-protect-category="civic">
+            <div class="protect-top">
+              <span class="protect-step">06</span>
+              <span class="card-badge">Youth &amp; Diplomacy</span>
+            </div>
+            <h3>Promote Peaceful, Rules-Based Advocacy</h3>
+            <p>
+              Engage in campus discussions, youth ocean-literacy campaigns, and civic forums
+              that uphold international maritime law and environmental stewardship.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us: Creators Section -->
+    <section id="about-us" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">05 // ABOUT US</span>
+          <h2>Creators of This Website</h2>
+          <p>
+            Meet the team behind this informational archive dedicated to raising awareness
+            about the geography, legal rights, and marine heritage of the West Philippine Sea.
+          </p>
+        </div>
+
+        <div class="creators-grid">
+          <article class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">
+                <img
+                  src="Erold.jpeg"
+                  alt="Erold Osias"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="avatar-fallback">EO</span>
+              </div>
+              <div>
+                <h3>Erold Osias</h3>
+                <span class="creator-role">Web Developer &amp; UI Designer</span>
+              </div>
+            </div>
+            <p>
+              Built the responsive layout, interactive Google Maps coordinate switcher,
+              hamburger navigation menu, and regional feature filtering system.
+            </p>
+            <div class="creator-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar">
+                <img
+                  src="legi.jpg"
+                  alt="Legion, Mark Vincent N."
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="avatar-fallback">ML</span>
+              </div>
+              <div>
+                <h3>Legion, Mark Vincent N.</h3>
+                <span class="creator-role">Web Developer &amp; UI Designer</span>
+              </div>
+            </div>
+            <p>
+              Built the responsive layout, interactive Google Maps coordinate switcher,
+              hamburger navigation menu, and regional feature filtering system.
+            </p>
+            <div class="creator-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar avatar-gold">
+                <img
+                  src="mia.jpg"
+                  alt="Abay, Mia Precious Angel C."
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="avatar-fallback">MA</span>
+              </div>
+              <div>
+                <h3>Abay, Mia Precious Angel C.</h3>
+                <span class="creator-role">Maritime Researcher &amp; Content Curator</span>
+              </div>
+            </div>
+            <p>
+              Compiled verified geographic coordinates, Philippine statutory references,
+              NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
+            </p>
+            <div class="creator-tags">
+              <span>WPS Research</span>
+              <span>Legal Context</span>
+              <span>Documentation</span>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar avatar-gold">
+                <img
+                  src="juls.jpg"
+                  alt="Pelicano, Julianna Alesson B."
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="avatar-fallback">JP</span>
+              </div>
+              <div>
+                <h3>Pelicano, Julianna Alesson B.</h3>
+                <span class="creator-role">Maritime Researcher &amp; Content Curator</span>
+              </div>
+            </div>
+            <p>
+              Compiled verified geographic coordinates, Philippine statutory references,
+              NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
+            </p>
+            <div class="creator-tags">
+              <span>WPS Research</span>
+              <span>Legal Context</span>
+              <span>Documentation</span>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div class="creator-header">
+              <div class="creator-avatar avatar-gold">
+                <img
+                  src="zuni.jpg"
+                  alt="Zuni"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="avatar-fallback">ZU</span>
+              </div>
+              <div>
+                <h3>Zuni</h3>
+                <span class="creator-role">Maritime Researcher &amp; Content Curator</span>
+              </div>
+            </div>
+            <p>
+              Compiled verified geographic coordinates, Philippine statutory references,
+              NAMRIA naming records, and UNCLOS arbitral highlights for the portfolio.
+            </p>
+            <div class="creator-tags">
+              <span>WPS Research</span>
+              <span>Legal Context</span>
+              <span>Documentation</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>

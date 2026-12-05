@@ -34,17 +34,18 @@ body {
   margin: 0 auto;
 }
 
-/* Navbar */
+/* Navbar & Hamburger Menu */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(6, 19, 37, 0.92);
+  background-color: rgba(6, 19, 37, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-color);
 }
 
 .nav-container {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -63,9 +64,44 @@ body {
   color: var(--accent-cyan);
 }
 
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 1.35rem;
+  width: 42px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-btn:hover,
+.menu-btn[aria-expanded="true"] {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
 .nav-links {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 220px;
+  background-color: rgba(10, 27, 51, 0.98);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.6rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.nav-links.open {
   display: flex;
-  gap: 1.75rem;
 }
 
 .nav-links a {
@@ -73,30 +109,33 @@ body {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
-  transition: color 0.25s ease;
+  padding: 0.65rem 0.95rem;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--accent-cyan);
+  background-color: rgba(56, 189, 248, 0.1);
 }
 
-.menu-btn {
-  display: none;
-  background: none;
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
-  font-size: 1.35rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-/* Hero Section */
+/* Hero Section with West Philippine Sea Background Photo */
 .hero {
+  position: relative;
   padding: 5.5rem 0 4.5rem;
-  background: radial-gradient(circle at top right, #102e57, var(--bg-primary) 65%);
+  background-color: #061b34;
+  background-image:
+    linear-gradient(125deg, rgba(6, 19, 37, 0.80) 0%, rgba(6, 19, 37, 0.45) 55%, rgba(6, 19, 37, 0.82) 100%),
+    url("wps-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-bottom: 1px solid var(--border-color);
+}
+
+.hero-content {
+  position: relative;
 }
 
 .eyebrow,
@@ -113,13 +152,15 @@ body {
   font-size: 3.2rem;
   line-height: 1.15;
   margin-bottom: 1rem;
+  text-shadow: 0 4px 18px rgba(4, 16, 31, 0.75);
 }
 
 .hero-subtitle {
   max-width: 650px;
   font-size: 1.1rem;
-  color: var(--text-muted);
+  color: #e2e8f0;
   margin-bottom: 2rem;
+  text-shadow: 0 2px 12px rgba(4, 16, 31, 0.8);
 }
 
 .hero-actions {
@@ -148,6 +189,8 @@ body {
 }
 
 .btn-outline {
+  background-color: rgba(6, 19, 37, 0.6);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--accent-cyan);
   color: var(--accent-cyan);
 }
@@ -160,7 +203,8 @@ body {
 }
 
 .stat-card {
-  background-color: var(--bg-card);
+  background-color: rgba(15, 37, 68, 0.85);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-color);
   padding: 1.25rem 1.5rem;
   border-radius: 10px;
@@ -173,8 +217,21 @@ body {
 }
 
 .stat-card p {
-  color: var(--text-muted);
+  color: #cbd5e1;
   font-size: 0.9rem;
+}
+
+.hero-photo-caption {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: rgba(186, 230, 253, 0.9);
+  background-color: rgba(6, 19, 37, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
 }
 
 /* General Sections */
@@ -200,12 +257,13 @@ body {
 
 .section-header p {
   color: var(--text-muted);
+  max-width: 720px;
 }
 
-/* About West Philippine Sea Section */
+/* About West Philippine Sea & Google Maps Card */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
+  grid-template-columns: 1.15fr 1.25fr;
   gap: 2.5rem;
   align-items: center;
 }
@@ -214,51 +272,77 @@ body {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  padding: 1.75rem;
-}
-
-.radar-box {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #07172d;
-  border-radius: 10px;
   padding: 1.5rem;
-  margin-bottom: 1.5rem;
 }
 
-.radar-svg {
-  width: 180px;
-  height: 180px;
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
 }
 
-.radar-ring {
-  fill: none;
-  stroke: rgba(56, 189, 248, 0.35);
-  stroke-width: 1.5;
+.map-loc-btn {
+  background-color: #07172d;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.radar-axis {
-  stroke: rgba(56, 189, 248, 0.2);
-  stroke-width: 1;
+.map-loc-btn:hover,
+.map-loc-btn.active {
+  background-color: var(--accent-cyan);
+  color: #04101f;
+  border-color: var(--accent-cyan);
 }
 
-.radar-pin {
-  fill: var(--accent-gold);
+.map-wrapper {
+  background-color: #07172d;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.google-map-frame {
+  display: block;
+  width: 100%;
+  height: 270px;
+  border: 0;
+}
+
+.map-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .coord-badge {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
   background-color: rgba(6, 19, 37, 0.9);
   border: 1px solid var(--accent-cyan);
   color: var(--accent-cyan);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
+}
+
+.external-map-link {
+  color: var(--accent-gold);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.external-map-link:hover {
+  text-decoration: underline;
 }
 
 .meta-list {
@@ -307,7 +391,8 @@ body {
   margin-top: 1.5rem;
 }
 
-.filter-btn {
+.filter-btn,
+.protect-filter-btn {
   background-color: var(--bg-card);
   color: var(--text-muted);
   border: 1px solid var(--border-color);
@@ -320,7 +405,9 @@ body {
 }
 
 .filter-btn:hover,
-.filter-btn.active {
+.filter-btn.active,
+.protect-filter-btn:hover,
+.protect-filter-btn.active {
   background-color: var(--accent-cyan);
   color: #04101f;
 }
@@ -332,6 +419,9 @@ body {
 }
 
 .feature-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 12px;
@@ -349,6 +439,7 @@ body {
 }
 
 .card-badge {
+  align-self: flex-start;
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 700;
@@ -367,6 +458,25 @@ body {
 .feature-card p {
   color: var(--text-muted);
   font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.view-map-btn {
+  align-self: flex-start;
+  background: none;
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.view-map-btn:hover {
+  background-color: var(--accent-cyan);
+  color: #04101f;
 }
 
 /* Core Pillars Grid */
@@ -391,6 +501,161 @@ body {
 .pillar-card p {
   color: var(--text-muted);
   font-size: 0.95rem;
+}
+
+/* How to Protect Our West Philippine Sea Section */
+.protect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.protect-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.65rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.protect-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-cyan);
+}
+
+.protect-card.hidden {
+  display: none;
+}
+
+.protect-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.protect-top .card-badge {
+  margin-bottom: 0;
+}
+
+.protect-step {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  background-color: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.protect-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.protect-card p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+/* About Us - Creators Section */
+.creators-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.creator-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.75rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.creator-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-cyan);
+}
+
+.creator-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.creator-avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: rgba(56, 189, 248, 0.16);
+  border: 1.5px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.creator-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.avatar-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.creator-avatar.avatar-gold {
+  background-color: rgba(251, 191, 36, 0.16);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.creator-header h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.15rem;
+}
+
+.creator-role {
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.creator-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.creator-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.creator-tags span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background-color: #07172d;
+  border: 1px solid var(--border-color);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
 }
 
 /* Footer */
@@ -422,11 +687,10 @@ body {
 @media (max-width: 850px) {
   .about-grid,
   .cards-grid,
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pillars-grid {
+  .stats-grid,
+  .pillars-grid,
+  .protect-grid,
+  .creators-grid {
     grid-template-columns: 1fr;
   }
 
@@ -434,23 +698,9 @@ body {
     font-size: 2.4rem;
   }
 
-  .menu-btn {
-    display: block;
-  }
-
   .nav-links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
     width: 100%;
-    background-color: var(--bg-primary);
-    border-bottom: 1px solid var(--border-color);
-    padding: 1rem 5%;
-  }
-
-  .nav-links.open {
-    display: flex;
+    right: auto;
+    left: 0;
   }
 }
